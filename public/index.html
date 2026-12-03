@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>Soundcut — 유튜브 오디오 추출</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">♫</span> Soundcut</div></header>
+<main>
+  <section class="hero">
+    <div class="wave" aria-hidden="true"></div>
+    <h1>유튜브 영상에서<br><em>오디오만 추출.</em></h1>
+    <p>YouTube 링크를 붙여넣고 원하는 형식으로 저장하세요.</p>
+  </section>
+  <form id="extract">
+    <label for="url">YouTube 영상 링크</label>
+    <div class="input-row">
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=…" required autocomplete="off" spellcheck="false">
+      <button id="paste" type="button">붙여넣기</button>
+    </div>
+    <details>
+    <summary>영상 파일로 추출</summary>
+    <label for="video">영상 파일 (최대 100MB, 처음 30분)</label>
+    <input type="file" id="video" accept="video/*,.mkv,.mov">
+  </details>
+  <fieldset>
+      <legend>파일 형식</legend>
+      <div class="formats">
+        <label><input type="radio" name="format" value="mp3" checked><span><strong>MP3</strong><small>범용 오디오</small></span></label>
+        <label><input type="radio" name="format" value="m4a"><span><strong>M4A</strong><small>압축 오디오</small></span></label>
+        <label><input type="radio" name="format" value="wav"><span><strong>WAV</strong><small>비압축 오디오</small></span></label>
+      </div>
+    </fieldset>
+    <button id="submit" type="submit">오디오 추출</button>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <div id="result" hidden>
+      <audio controls id="player" aria-label="추출한 오디오"></audio>
+      <a id="download" download>파일 다운로드</a>
+    </div>
+  </form>
+  <footer>최대 30분 · 저장 권한이 있는 영상만 사용해 주세요.</footer>
+</main>
+</body>
+</html>
